@@ -6,5 +6,6 @@
 <div id="userName"> </div>
 
 <script>
-    document.getElementById("userName").textContent = user.username
+    const user = window.Telegram.WebApp.initDataUnsafe.user;
+    document.getElementById("userName").textContent = user.username;
 </script>
