@@ -9,6 +9,6 @@
     if (window.Telegram.WebApp.initDataUnsafe){
         var user = window.Telegram.WebApp.initDataUnsafe?.user;
 
-        document.getElementsById("userName").textContet = user?.username ? "@${user.username}" : user?.first_name ?? "Guest";
+        document.getElementById("userName").textContet = user?.username ? "@${user.username}" : user?.first_name ?? "Guest";
     }
 </script>
