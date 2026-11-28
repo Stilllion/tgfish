@@ -15,19 +15,19 @@
 </style>
 
 <h1>Hello there...</h1>
-<br></br>
+<!-- <br></br> -->
 <h2 id="userName"> </h2>
 
-<div id="game">
+<!-- <div id="game">
   <div id="ball"></div>
-</div>
+</div> -->
 
 <script>
     const user = window.Telegram.WebApp.initDataUnsafe.user;
     document.getElementById("userName").textContent = user.username;
 </script>
 
-
+<!-- 
 <script>
     const tg = window.Telegram?.WebApp;
     const ball = document.getElementById("ball");
@@ -65,4 +65,4 @@
         if (!success) console.error("Could not start device orientation");
       });
     }
-</script>
+</script> -->
