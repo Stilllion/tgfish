@@ -36,7 +36,8 @@
     let baseGamma = null;
     
     const sensitivity = 3;
-    const maxTilt = 45;
+    const maxX = (tg.viewportWidth - ball.offsetWidth) / 2;
+    const maxY = (tg.viewportHeight - ball.offsetHeight) / 2;
     
     if (tg?.DeviceOrientation) {
       tg.onEvent("deviceOrientationChanged", () => {
@@ -50,15 +51,15 @@
         const tiltX = (gamma - baseGamma) * 180 / Math.PI;
         const tiltY = (beta - baseBeta) * 180 / Math.PI;
     
-        const x = Math.max(-maxTilt, Math.min(maxTilt, tiltX));
-        const y = Math.max(-maxTilt, Math.min(maxTilt, tiltY));
+        const x = Math.max(-maxX, Math.min(maxX, tiltX));
+        const y = Math.max(-maxY, Math.min(maxY, tiltY));
     
         ball.style.left = `calc(50% + ${x * sensitivity}px)`;
         ball.style.top = `calc(50% + ${y * sensitivity}px)`;
       });
     
       tg.DeviceOrientation.start({
-        refresh_rate: 30,
+        refresh_rate: 10,
         need_absolute: false
       }, (success) => {
         if (!success) console.error("Could not start device orientation");
