@@ -1,11 +1,67 @@
 <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 
+<style>
+  #ball {
+    width: 30px;
+    height: 30px;
+    background: #ff0000;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    will-change: left, top;
+  }
+</style>
 
 <h1>Hello there...</h1>
 <br></br>
-<div id="userName"> </div>
+<h2 id="userName"> </h2>
+
+<div id="game">
+  <div id="ball"></div>
+</div>
 
 <script>
     const user = window.Telegram.WebApp.initDataUnsafe.user;
     document.getElementById("userName").textContent = user.username;
+</script>
+
+
+<script>
+    const tg = window.Telegram?.WebApp;
+    const ball = document.getElementById("ball");
+    
+    let baseBeta = null;
+    let baseGamma = null;
+    
+    const sensitivity = 3;
+    const maxTilt = 45;
+    
+    if (tg?.DeviceOrientation) {
+      tg.onEvent("deviceOrientationChanged", () => {
+        const { beta, gamma } = tg.DeviceOrientation;
+    
+        if (baseBeta === null) {
+          baseBeta = beta;
+          baseGamma = gamma;
+        }
+    
+        const tiltX = (gamma - baseGamma) * 180 / Math.PI;
+        const tiltY = (beta - baseBeta) * 180 / Math.PI;
+    
+        const x = Math.max(-maxTilt, Math.min(maxTilt, tiltX));
+        const y = Math.max(-maxTilt, Math.min(maxTilt, tiltY));
+    
+        ball.style.left = `calc(50% + ${x * sensitivity}px)`;
+        ball.style.top = `calc(50% + ${y * sensitivity}px)`;
+      });
+    
+      tg.DeviceOrientation.start({
+        refresh_rate: 30,
+        need_absolute: false
+      }, (success) => {
+        if (!success) console.error("Could not start device orientation");
+      });
+    }
 </script>
